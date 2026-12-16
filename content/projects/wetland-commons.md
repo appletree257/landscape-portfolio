@@ -1,5 +1,5 @@
 ---
-title: 이인삼각
+title: Three-legged race
 slug: 2-1
 subtitle: 속도맞추기를 통한 인간과 자연의 동행
 category: Competition
