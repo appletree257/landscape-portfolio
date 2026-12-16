@@ -1,5 +1,5 @@
 ---
-title: Three-legged race
+title: 二人三脚
 slug: 2-1
 subtitle: 속도맞추기를 통한 인간과 자연의 동행
 category: Competition
