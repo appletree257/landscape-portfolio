@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="wrap page-top">
+  <h1 class="page-title">Categories</h1>
+  <ul class="plain-list">
+    {{- range .Data.Terms.Alphabetical }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> ({{ .Count }})</li>{{ end }}
+  </ul>
+</section>
+{{ end }}

@@ -1,0 +1,18 @@
+{{ define "main" }}
+<article class="wrap article page-top">
+  <div class="back"><a href="{{ "journal/" | relURL }}">‹ Back to Journal</a></div>
+  <header class="article-head">
+    <div class="post-meta">
+      {{- with .GetTerms "topics" }}{{ range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006. 01. 02" }}</time>
+    </div>
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{- with .Params.cover }}<figure class="article-cover"><img src="{{ . | relURL }}" alt=""></figure>{{ end }}
+  <div class="prose">{{ .Content }}</div>
+  <nav class="pager">
+    {{- with .NextInSection }}<a href="{{ .RelPermalink }}">‹ {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} ›</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

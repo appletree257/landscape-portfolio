@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{- $me := .Title -}}
+{{- $desc := "" }}{{ range site.Data.journal.types }}{{ if eq .name $me }}{{ $desc = .description }}{{ end }}{{ end }}
+<section class="wrap page-top">
+  <h1 class="page-title">Journal</h1>
+  {{- with $desc }}<p class="lead">{{ . }}</p>{{ else }}{{ with (site.GetPage "/journal").Content }}<div class="lead">{{ . }}</div>{{ end }}{{ end }}
+  {{ partial "journal-tabs.html" .Title }}
+  {{ partial "journal-list.html" (dict "page" . "pages" .Pages) }}
+</section>
+{{ end }}

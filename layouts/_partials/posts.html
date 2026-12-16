@@ -1,0 +1,21 @@
+{{- /* context: slice of journal pages */ -}}
+<ul class="posts">
+  {{- range . }}
+  {{- $p := . }}
+  <li>
+    <a class="post" href="{{ $p.RelPermalink }}">
+      <div class="post-thumb">
+        {{- with $p.Params.cover }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
+      </div>
+      <div class="post-text">
+        <div class="post-meta">
+          {{- with $p.GetTerms "topics" }}{{ range . }}<span class="tag">{{ .LinkTitle }}</span>{{ end }}{{ end }}
+          <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006. 01. 02" }}</time>
+        </div>
+        <h3>{{ $p.Title }}</h3>
+        <p>{{ with $p.Params.summary }}{{ . }}{{ else }}{{ $p.Summary | plainify | truncate 110 }}{{ end }}</p>
+      </div>
+    </a>
+  </li>
+  {{- end }}
+</ul>

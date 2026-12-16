@@ -1,0 +1,31 @@
+baseURL: "https://example.pages.dev/"
+languageCode: ko-KR
+defaultContentLanguage: ko
+title: "Landscape Portfolio"
+enableRobotsTXT: true
+capitalizeListTitles: false
+
+taxonomies:
+  category: category
+  topic: topics
+
+permalinks:
+  page:
+    projects: /projects/:contentbasename/
+    journal: /journal/:contentbasename/
+  term:
+    category: /category/:slug/
+    topics: /journal/topic/:slug/
+  taxonomy:
+    topics: /journal/topic/
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+outputs:
+  home: [HTML]
+  section: [HTML]
+  taxonomy: [HTML]
+  term: [HTML]

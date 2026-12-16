@@ -1,0 +1,84 @@
+{{ define "main" }}
+{{- $cat := "" }}{{ with .GetTerms "category" }}{{ $cat = index . 0 }}{{ end }}
+{{- $imgs := slice }}
+{{- with .Params.cover }}{{ $imgs = $imgs | append . }}{{ end }}
+{{- range .Params.gallery }}{{ $imgs = $imgs | append . }}{{ end }}
+<article class="wrap project page-top">
+  <div class="back">
+    {{- if $cat }}<a href="{{ $cat.RelPermalink }}">‹ Back to {{ $cat.LinkTitle }}</a>
+    {{- else }}<a href="{{ "projects/" | relURL }}">‹ Back to Projects</a>{{ end }}
+  </div>
+
+  {{- with $imgs }}
+  <div class="slider" data-slider>
+    <div class="slides" tabindex="0" aria-label="프로젝트 이미지">
+      {{- range . }}
+      <figure class="slide"><a class="zoom" href="{{ . | relURL }}" data-caption="{{ $.Title }}"><img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="lazy"></a></figure>
+      {{- end }}
+    </div>
+    {{- if gt (len .) 1 }}
+    <button class="sl-btn sl-prev" aria-label="이전 이미지">‹</button>
+    <button class="sl-btn sl-next" aria-label="다음 이미지">›</button>
+    <p class="sl-count"><span class="sl-cur">1</span> / {{ len . }}</p>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  <div class="project-body">
+    <header class="project-head">
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+    </header>
+
+    <dl class="specs">
+      {{- range $k := slice "location" "client" "partners" "size" "year" "construction" "role" "award" }}
+      {{- with index $.Params $k }}
+      <div><dt>{{ $k | humanize }}</dt><dd>{{ . }}</dd></div>
+      {{- end }}
+      {{- end }}
+    </dl>
+
+    {{- with .Content }}
+    <div class="prose">{{ . }}</div>
+    {{- end }}
+  </div>
+
+  {{- with .Params.blocks }}
+  <section class="story" aria-label="프로젝트 이야기">
+    {{- range . }}
+    {{- if eq .type "image" }}
+    <figure class="st-image{{ if eq .size "wide" }} is-wide{{ end }}">
+      <a class="zoom" href="{{ .image | relURL }}" data-caption="{{ .caption }}"><img src="{{ .image | relURL }}" alt="{{ .caption }}" loading="lazy"></a>
+      {{- with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{- else if eq .type "images" }}
+    {{- $cap := .caption }}
+    <figure class="st-images cols-{{ len .images }}">
+      <div class="st-row">
+        {{- range .images }}
+        <a class="zoom" href="{{ . | relURL }}" data-caption="{{ $cap }}"><img src="{{ . | relURL }}" alt="{{ $cap }}" loading="lazy"></a>
+        {{- end }}
+      </div>
+      {{- with $cap }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{- else if eq .type "text" }}
+    <div class="st-text prose">
+      {{- with .heading }}<h2>{{ . }}</h2>{{ end }}
+      {{ .text | markdownify }}
+    </div>
+    {{- else if eq .type "quote" }}
+    <blockquote class="st-quote">
+      <p>{{ .text }}</p>
+      {{- with .author }}<cite>{{ . }}</cite>{{ end }}
+    </blockquote>
+    {{- end }}
+    {{- end }}
+  </section>
+  {{- end }}
+
+  <nav class="pager">
+    {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">‹ {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} ›</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

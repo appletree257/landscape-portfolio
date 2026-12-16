@@ -1,0 +1,22 @@
+{{- $s := site.Data.settings -}}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ $s.site_name }} | {{ $s.tagline }}{{ else }}{{ .Title }} | {{ $s.site_name }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ $s.description }}{{ end }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ $s.site_name }}{{ else }}{{ .Title }}{{ end }}">
+  {{- with .Params.cover }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body class="{{ if .IsHome }}is-home{{ end }}">
+  {{ partial "header.html" . }}
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  <script src="{{ "js/main.js" | relURL }}"></script>
+</body>
+</html>

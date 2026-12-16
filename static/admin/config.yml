@@ -1,0 +1,177 @@
+# Sveltia CMS 설정 — 사이트의 /admin 에서 글과 프로젝트를 관리합니다.
+# ▼ GitHub에 저장소를 만든 뒤, 아래 repo 값을 "내아이디/저장소이름" 으로 바꿔 주세요.
+backend:
+  name: github
+  repo: YOUR-GITHUB-ID/landscape-portfolio
+  branch: main
+
+media_folder: static/uploads
+public_folder: /uploads
+
+# 업로드하는 사진을 자동으로 웹용으로 줄여 줍니다 (WebP, 최대 2400px).
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 2400
+        height: 2400
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ───────── 프로젝트 ─────────
+  - name: projects
+    label: "프로젝트 (Projects)"
+    label_singular: "프로젝트"
+    folder: content/projects
+    create: true
+    slug: "{{fields.slug}}"
+    sortable_fields: [year, title]
+    view_groups:
+      - { label: "카테고리", field: category }
+    summary: "{{title}} · {{year}}"
+    fields:
+      - { name: title, label: "프로젝트 이름", widget: string }
+      - { name: slug, label: "주소용 영문 이름 (예: riverside-garden)", widget: string, pattern: ['^[a-z0-9-]+$', "영문 소문자, 숫자, 하이픈(-)만 사용"] }
+      - { name: subtitle, label: "부제목 (한 줄 설명)", widget: string, required: false }
+      - name: category
+        label: "카테고리"
+        widget: select
+        options: ["Built Project", "Competition", "Site Planning", "Academic", "Art Installation"]
+      - { name: year, label: "연도", widget: number, value_type: int }
+      - { name: featured, label: "메인 화면 'Selected Works'에 표시", widget: boolean, default: false, required: false }
+      - { name: cover, label: "대표 이미지 (목록 썸네일 + 슬라이드 첫 장)", widget: image }
+      - { name: gallery, label: "추가 이미지 (슬라이드)", widget: image, multiple: true, required: false }
+      - { name: location, label: "Location (위치)", widget: string, required: false }
+      - { name: client, label: "Client (발주처)", widget: string, required: false }
+      - { name: partners, label: "Partners (협업)", widget: string, required: false }
+      - { name: size, label: "Size (면적)", widget: string, required: false }
+      - { name: construction, label: "Construction (준공 연도)", widget: string, required: false }
+      - { name: role, label: "Role (본인 역할)", widget: string, required: false }
+      - { name: award, label: "Award (수상)", widget: string, required: false }
+      - { name: body, label: "프로젝트 설명", widget: markdown, required: false }
+      # 설명 아래에 세로로 이어지는 이미지·텍스트·인용문 (모든 이미지는 클릭하면 확대)
+      - name: blocks
+        label: "스토리 블록 (설명 아래 이미지·텍스트)"
+        label_singular: "블록"
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+          - name: image
+            label: "이미지 1장"
+            summary: "이미지 · {{caption}}"
+            fields:
+              - { name: image, label: "이미지", widget: image }
+              - { name: size, label: "크기", widget: select, options: [{ label: "본문 폭", value: normal }, { label: "화면 가득 (넓게)", value: wide }], default: normal }
+              - { name: caption, label: "캡션", widget: string, required: false }
+          - name: images
+            label: "이미지 여러 장 (2~3장 나란히)"
+            summary: "이미지 여러 장 · {{caption}}"
+            fields:
+              - { name: images, label: "이미지 (2~3장)", widget: image, multiple: true, min: 1, max: 3 }
+              - { name: caption, label: "캡션", widget: string, required: false }
+          - name: text
+            label: "텍스트"
+            summary: "텍스트 · {{heading}}"
+            fields:
+              - { name: heading, label: "소제목", widget: string, required: false }
+              - { name: text, label: "본문", widget: markdown }
+          - name: quote
+            label: "인용문"
+            summary: "인용문 · {{author}}"
+            fields:
+              - { name: text, label: "인용문", widget: text }
+              - { name: author, label: "말한 사람 / 출처", widget: string, required: false }
+
+  # ───────── 저널 (블로그) ─────────
+  - name: journal
+    label: "저널 (Journal)"
+    label_singular: "글"
+    folder: content/journal
+    create: true
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} · {{date | date('YYYY-MM-DD')}}"
+    fields:
+      - { name: title, label: "제목", widget: string }
+      - { name: date, label: "날짜", widget: datetime }
+      - name: topics
+        label: "분류 (여러 개 선택 가능 · 목록은 사이트 설정 → 저널 분류에서 관리)"
+        widget: relation
+        collection: settings
+        file: journal
+        value_field: "types.*.name"
+        search_fields: ["types.*.name"]
+        display_fields: ["types.*.name"]
+        multiple: true
+        required: false
+      - { name: cover, label: "대표 이미지", widget: image, required: false }
+      - { name: summary, label: "요약 (목록에 보이는 한두 문장)", widget: text, required: false }
+      - { name: body, label: "본문", widget: markdown }
+
+  # ───────── 고정 페이지 ─────────
+  - name: pages
+    label: "페이지 (Pages)"
+    files:
+      - name: about
+        label: "About"
+        file: content/about.md
+        fields:
+          - { name: title, label: "제목", widget: string }
+          - { name: image, label: "사진", widget: image, required: false }
+          - { name: body, label: "본문", widget: markdown }
+      - name: cv
+        label: "CV"
+        file: content/cv.md
+        fields:
+          - { name: title, label: "제목", widget: string }
+          - { name: body, label: "본문", widget: markdown }
+      - name: contact
+        label: "Contact"
+        file: content/contact.md
+        fields:
+          - { name: title, label: "제목", widget: string }
+          - { name: body, label: "본문", widget: markdown }
+      - name: journal_intro
+        label: "Journal 소개글"
+        file: content/journal/_index.md
+        fields:
+          - { name: title, label: "제목", widget: string }
+          - { name: body, label: "소개글", widget: markdown, required: false }
+
+  # ───────── 사이트 설정 ─────────
+  - name: settings
+    label: "사이트 설정 (Settings)"
+    files:
+      - name: site
+        label: "기본 정보 · 메인 이미지"
+        file: data/settings.yaml
+        fields:
+          - { name: site_name, label: "사이트 이름 (브라우저 탭, 푸터)", widget: string }
+          - { name: logo_main, label: "로고 — 굵은 글자", widget: string }
+          - { name: logo_sub, label: "로고 — 기울임 글자", widget: string, required: false }
+          - { name: tagline, label: "메인 화면 한 줄 소개", widget: string, required: false }
+          - { name: description, label: "검색엔진용 사이트 설명", widget: text, required: false }
+          - { name: hero_images, label: "메인 화면 슬라이드 이미지", widget: image, multiple: true }
+          - { name: email, label: "이메일", widget: string, required: false }
+          - { name: instagram, label: "인스타그램 아이디 (@ 없이)", widget: string, required: false }
+          - { name: show_selected_works, label: "메인에 Selected Works 표시", widget: boolean, default: true }
+          - { name: categories, label: "프로젝트 메뉴 순서", widget: list, field: { name: name, label: "카테고리", widget: string } }
+      - name: journal
+        label: "저널 분류"
+        file: data/journal.yaml
+        fields:
+          - name: types
+            label: "분류 목록 (+ 추가 · 휴지통으로 삭제 · 끌어서 순서 변경)"
+            label_singular: "분류"
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: "분류 이름", widget: string }
+              - { name: description, label: "설명 (분류 페이지 상단에 표시, 선택)", widget: string, required: false }

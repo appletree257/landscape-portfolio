@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="wrap simple page-top">
+  <div class="simple-grid">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <div>
+      {{- with .Params.image }}<figure class="simple-img"><img src="{{ . | relURL }}" alt=""></figure>{{ end }}
+      <div class="prose">{{ .Content }}</div>
+    </div>
+  </div>
+</article>
+{{ end }}

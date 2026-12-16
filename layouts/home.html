@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- $s := site.Data.settings -}}
+<section class="hero" aria-label="대표 이미지">
+  {{- range $i, $img := $s.hero_images }}
+  <div class="hero-slide{{ if eq $i 0 }} is-active{{ end }}" style="background-image:url('{{ $img | relURL }}')"></div>
+  {{- end }}
+  <div class="hero-title">
+    <h1><span class="logo-main">{{ $s.logo_main }}</span><span class="logo-sub">{{ $s.logo_sub }}</span></h1>
+    <p>{{ $s.tagline }}</p>
+  </div>
+  <a class="hero-down" href="#selected" aria-label="아래로">↓</a>
+</section>
+
+{{- if $s.show_selected_works }}
+{{- $featured := where (where site.RegularPages "Section" "projects") "Params.featured" true }}
+{{- if not $featured }}{{ $featured = first 8 (where site.RegularPages "Section" "projects") }}{{ end }}
+<section id="selected" class="wrap">
+  <div class="section-head">
+    <h2>Selected Works</h2>
+    <a href="{{ "projects/" | relURL }}">View all →</a>
+  </div>
+  {{ partial "grid.html" ($featured.ByParam "year").Reverse }}
+</section>
+
+{{- with first 3 (where site.RegularPages "Section" "journal") }}
+<section class="wrap">
+  <div class="section-head">
+    <h2>Journal</h2>
+    <a href="{{ "journal/" | relURL }}">View all →</a>
+  </div>
+  {{ partial "posts.html" . }}
+</section>
+{{- end }}
+{{- end }}
+{{ end }}

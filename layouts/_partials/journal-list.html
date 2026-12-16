@@ -1,0 +1,10 @@
+{{- /* context: dict "page" . "pages" pages */ -}}
+{{- $pag := .page.Paginate .pages 12 }}
+{{ partial "posts.html" $pag.Pages }}
+{{- if gt $pag.TotalPages 1 }}
+<nav class="pager">
+  {{- with $pag.Prev }}<a href="{{ .URL }}">‹ 최신 글</a>{{ else }}<span></span>{{ end }}
+  <span>{{ $pag.PageNumber }} / {{ $pag.TotalPages }}</span>
+  {{- with $pag.Next }}<a href="{{ .URL }}">이전 글 ›</a>{{ else }}<span></span>{{ end }}
+</nav>
+{{- end }}

@@ -1,0 +1,8 @@
+{{- $s := site.Data.settings -}}
+<footer class="site-footer">
+  <p>© {{ now.Year }} {{ $s.site_name }}. All rights reserved.</p>
+  <p class="footer-links">
+    {{- with $s.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+    {{- with $s.instagram }}<a href="https://instagram.com/{{ . }}" target="_blank" rel="noopener">Instagram</a>{{ end }}
+  </p>
+</footer>

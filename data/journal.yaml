@@ -1,0 +1,12 @@
+# 저널 분류 목록 — 관리자 화면 "사이트 설정 → 저널 분류"에서 추가·삭제·순서 변경
+types:
+  - name: 현장 답사
+    description: 직접 걸어보고 기록한 대상지와 참고 사례
+  - name: 식물 노트
+    description: 식재 설계에 쓰는 식물 관찰과 정리
+  - name: 작업 과정
+    description: 스케치, 다이어그램, 모형 등 설계 과정의 기록
+  - name: 공모전
+    description: 공모전 참여 기록과 회고
+  - name: 생각
+    description: 조경과 도시에 대한 짧은 글

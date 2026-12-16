@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="wrap page-top">
+  <h1 class="page-title">Journal</h1>
+  {{- with .Content }}<div class="lead">{{ . }}</div>{{ end }}
+  {{ partial "journal-tabs.html" "" }}
+  {{ partial "journal-list.html" (dict "page" . "pages" .Pages) }}
+</section>
+{{ end }}

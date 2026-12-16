@@ -1,0 +1,19 @@
+{{- /* context: slice of project pages */ -}}
+<ul class="grid">
+  {{- range . }}
+  {{- $p := . }}
+  <li>
+    <a class="card" href="{{ $p.RelPermalink }}">
+      <figure>
+        {{- with $p.Params.cover }}
+        <img src="{{ . | relURL }}" alt="{{ $p.Title }}" loading="lazy">
+        {{- end }}
+        <figcaption>
+          <strong>{{ $p.Title }}</strong>
+          <span>{{ with $p.GetTerms "category" }}{{ (index . 0).LinkTitle }}{{ end }}{{ with $p.Params.year }} · {{ . }}{{ end }}</span>
+        </figcaption>
+      </figure>
+    </a>
+  </li>
+  {{- end }}
+</ul>

@@ -1,0 +1,13 @@
+{{- /* context: current topic name ("" = 전체) */ -}}
+{{- $cur := . -}}
+{{- $all := len (where site.RegularPages "Section" "journal") -}}
+{{- $terms := slice }}{{ with site.GetPage "/topics" }}{{ $terms = .Pages }}{{ end -}}
+<nav class="filters tabs" aria-label="저널 분류">
+  <a {{ if not $cur }}class="is-on" aria-current="page" {{ end }}href="{{ "journal/" | relURL }}">전체 <small>{{ $all }}</small></a>
+  {{- range site.Data.journal.types }}
+  {{- $name := .name }}
+  {{- range where $terms "Title" $name }}
+  <a {{ if eq .Title $cur }}class="is-on" aria-current="page" {{ end }}href="{{ .RelPermalink }}">{{ .Title }} <small>{{ len .Pages }}</small></a>
+  {{- end }}
+  {{- end }}
+</nav>

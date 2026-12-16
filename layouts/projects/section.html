@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{- $s := site.Data.settings -}}
+<section class="wrap page-top">
+  <h1 class="page-title">Projects</h1>
+  <nav class="filters" aria-label="카테고리">
+    <a class="is-on" href="{{ "projects/" | relURL }}">All</a>
+    {{- range $s.categories }}
+    <a href="{{ printf "category/%s/" (urlize .) | relURL }}">{{ . }}</a>
+    {{- end }}
+  </nav>
+  {{ partial "grid.html" (.Pages.ByParam "year").Reverse }}
+</section>
+{{ end }}
