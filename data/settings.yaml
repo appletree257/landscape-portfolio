@@ -1,14 +1,14 @@
-site_name: "HONG GILDONG"
-logo_main: "HONG"
-logo_sub: "landscape"
-tagline: "Landscape architecture portfolio"
-description: "조경설계 포트폴리오 — 실현 프로젝트, 공모전, 마스터플랜, 아카이브 저널"
+site_name: LEE 's Landscape architecture portfolio
+logo_main: LEE's
+logo_sub: landscape
+tagline: Landscape architecture portfolio
+description: 조경설계 포트폴리오 — 실현 프로젝트, 공모전, 마스터플랜, 아카이브 저널
 hero_images:
   - /uploads/hero-1.jpg
   - /uploads/hero-2.jpg
   - /uploads/hero-3.jpg
-email: "hello@example.com"
-instagram: ""
+email: hello@example.com
+instagram: ''
 show_selected_works: true
 categories:
   - Built Project
