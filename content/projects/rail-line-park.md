@@ -5,10 +5,10 @@ subtitle: Starlight for Osan
 category: Competition
 year: 2024
 featured: true
-cover: /uploads/1-1.webp
+cover: /uploads/Image(4).webp
 gallery:
   - /uploads/Image(1).webp
-  - /uploads/Image(4).webp
+  - /uploads/1-1.webp
 location: 오산시 은계동 (금오대교)
 client: ''
 partners: ''
