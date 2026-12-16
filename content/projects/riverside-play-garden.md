@@ -7,8 +7,8 @@ year: 2025
 featured: true
 cover: /uploads/환경조경대전_3.webp
 gallery:
-  - /uploads/project-1-2.jpg
-  - /uploads/project-1-3.jpg
+  - /uploads/환경조경대전_2.webp
+  - /uploads/환경조경대전_1.webp
 location: 경기도 의정부시 가능동 317번지 (캠프 레드 클라우드 부지)
 client: ''
 partners: ''
