@@ -1,11 +1,11 @@
 ---
-title: "About"
+title: About
 image: /uploads/portrait.jpg
 ---
 
 > **샘플 소개글**입니다. 관리자 화면 → Pages → About에서 바꿀 수 있어요.
 
-**홍길동**은 사람과 식물, 물이 함께 머무는 장소를 설계하는 조경 디자이너입니다. 대지의 시간이 드러나는 경관, 유지관리까지 고려한 현실적인 식재, 지역 주민이 함께 가꾸는 공간에 관심을 두고 작업합니다.
+이규민은 사람과 식물, 물이 함께 머무는 장소를 설계하는 조경 디자이너입니다. 대지의 시간이 드러나는 경관, 유지관리까지 고려한 현실적인 식재, 지역 주민이 함께 가꾸는 공간에 관심을 두고 작업합니다.
 
 ## Philosophy
 
@@ -13,4 +13,4 @@ image: /uploads/portrait.jpg
 
 ## Skills
 
-AutoCAD · Rhino · Grasshopper · Lumion · Photoshop · Illustrator · QGIS
+AutoCAD · Rhino · Grasshopper · D5 · Photoshop · Illustrator · QGIS
