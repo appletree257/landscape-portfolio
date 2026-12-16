@@ -1,7 +1,7 @@
 ---
-title: 습지 커먼즈
-slug: wetland-commons
-subtitle: 저류지를 시민 정원으로 바꾸는 공모전 출품작
+title: 이인삼각
+slug: 2-1
+subtitle: 속도맞추기를 통한 인간과 자연의 동행
 category: Competition
 year: 2024
 featured: true
