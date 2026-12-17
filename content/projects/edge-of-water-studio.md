@@ -7,7 +7,7 @@ year: 2025
 featured: true
 cover: /uploads/독봉산.webp
 gallery:
-  - /uploads/project-7-2.jpg
+  - /uploads/20261217-160658.webp
   - /uploads/project-7-3.jpg
 location: 경상남도 거제시
 client: ''
