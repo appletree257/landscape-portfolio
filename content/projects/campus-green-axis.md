@@ -5,7 +5,7 @@ subtitle: 역사와 공간의 재편집을 통하여 새롭게 기억되는 도�
 category: Competition
 year: 2025
 featured: true
-cover: /uploads/조감도 다시.webp
+cover: /uploads/조감도 진.webp
 gallery:
   - /uploads/투시도 1-1.webp
   - /uploads/투시도 2-3.webp
