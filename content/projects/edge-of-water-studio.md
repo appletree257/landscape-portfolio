@@ -5,7 +5,7 @@ subtitle: 巨濟流(거제류) – 자연과 사람을 잇는 3가지 흐름
 category: Academic
 year: 2025
 featured: true
-cover: /uploads/독봉산.webp
+cover: /uploads/독2.webp
 gallery:
   - /uploads/20261217-160658.webp
   - /uploads/project-7-3.jpg
