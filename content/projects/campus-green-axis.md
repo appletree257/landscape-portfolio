@@ -7,8 +7,9 @@ year: 2025
 featured: true
 cover: /uploads/조감도 다시.webp
 gallery:
-  - /uploads/project-6-2.jpg
-  - /uploads/project-6-3.jpg
+  - /uploads/투시도 1-1.webp
+  - /uploads/투시도 2-3.webp
+  - /uploads/투시도 3-1.webp
 location: 전라북도 군산시 장미동
 client: ''
 partners: ''
